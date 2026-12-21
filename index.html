@@ -183,11 +183,36 @@ html[dir="rtl"] .stat .big{text-align:right}
 .side-box h4::after{content:"";flex:1;height:1px;background:var(--line)}
 .side-box p{margin-top:8px}
 .side-box .dim{color:var(--muted);font-size:.93rem}
-.cert{padding:10px 0}
-.cert:first-of-type{padding-top:2px}
-.cert:last-child{padding-bottom:2px}
-.cert+.cert{border-top:1px solid var(--line)}
-.cert p{margin-top:2px;line-height:1.6}
+.certs-panel{margin-top:22px;margin-bottom:0}
+.cert-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:640px){
+  .certs-panel{padding:18px 14px}
+  .cert-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .cert{padding:14px 10px;min-height:0;border-radius:12px}
+  .cert::before{width:8px;height:8px;margin-bottom:10px}
+  .cert::after{inset-inline-end:-26px;bottom:-26px;width:64px;height:64px}
+  .cert p{line-height:1.55;overflow-wrap:break-word}
+  .cert p b{font-size:.84rem;line-height:1.55}
+  .cert p.dim{font-size:.76rem}
+}
+.cert{
+  min-width:0;
+  border:1px solid var(--line);border-radius:16px;background:var(--bg);
+  padding:22px 24px;min-height:172px;display:flex;flex-direction:column;justify-content:center;
+  position:relative;overflow:hidden;transition:transform .18s,border-color .18s;
+}
+.cert:hover{transform:translateY(-3px);border-color:var(--gold)}
+.cert::before{
+  content:"";width:11px;height:11px;background:var(--gold);
+  transform:rotate(45deg);margin-bottom:16px;flex:none;
+}
+.cert::after{
+  content:"";position:absolute;inset-inline-end:-34px;bottom:-34px;
+  width:96px;height:96px;border:1px solid var(--gold-soft);transform:rotate(45deg);
+  pointer-events:none;
+}
+.cert p{margin-top:2px;line-height:1.65;position:relative;z-index:1}
+.cert p b{font-size:1.06rem;line-height:1.6}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 13px;font-size:.9rem;font-weight:500;min-height:34px;display:inline-flex;align-items:center}
 
@@ -347,21 +372,6 @@ html[dir="ltr"] footer .fbrand{font-family:"Archivo",sans-serif;font-weight:800;
           <p class="dim" data-ar="جامعة الإمام محمد بن سعود الإسلامية" data-en="Imam Muhammad Ibn Saud Islamic University">جامعة الإمام محمد بن سعود الإسلامية</p>
         </div>
         <div class="side-box">
-          <h4 data-ar="الشهادات" data-en="Certifications">الشهادات</h4>
-          <div class="cert">
-            <p><b data-ar="إدارة الوحدات المتعددة" data-en="Multi Unit Management">إدارة الوحدات المتعددة</b></p>
-            <p class="dim" data-ar="دانكن السعودية · فبراير 2022" data-en="Dunkin KSA · February 2022">دانكن السعودية · فبراير 2022</p>
-          </div>
-          <div class="cert">
-            <p><b data-ar="التوعية بمتطلبات النظام المتكامل للمعايير ISO 9001:2015 – ISO 45001:2018 – ISO 14001:2015" data-en="Awareness of the requirements of the integrated system of standards ISO 9001:2015 – ISO 45001:2018 – ISO 14001:2015">التوعية بمتطلبات النظام المتكامل للمعايير ISO 9001:2015 – ISO 45001:2018 – ISO 14001:2015</b></p>
-            <p class="dim" data-ar="منح العربية لخدمات الأعمال · يناير 2024" data-en="منح العربية لخدمات الأعمال · January 2024">منح العربية لخدمات الأعمال · يناير 2024</p>
-          </div>
-          <div class="cert">
-            <p><b data-ar="التدقيق الداخلي للنظام المتكامل للمعايير ISO 9001:2015 – ISO 45001:2018 – ISO 14001:2015" data-en="Internal audit of the integrated system of standards ISO 9001:2015 – ISO 45001:2018 – ISO 14001:2015">التدقيق الداخلي للنظام المتكامل للمعايير ISO 9001:2015 – ISO 45001:2018 – ISO 14001:2015</b></p>
-            <p class="dim" data-ar="منح العربية لخدمات الأعمال · يناير 2024" data-en="منح العربية لخدمات الأعمال · January 2024">منح العربية لخدمات الأعمال · يناير 2024</p>
-          </div>
-        </div>
-        <div class="side-box">
           <h4 data-ar="نقاط القوة والمهارات" data-en="Strengths &amp; Skills">نقاط القوة والمهارات</h4>
           <div class="chips">
             <span class="chip" data-ar="إدارة الفئات" data-en="Category management">إدارة الفئات</span>
@@ -381,6 +391,27 @@ html[dir="ltr"] footer .fbrand{font-family:"Archivo",sans-serif;font-weight:800;
         </div>
       </aside>
     </div>
+      <div class="side-box certs-panel">
+        <h4 data-ar="الشهادات" data-en="Certifications">الشهادات</h4>
+        <div class="cert-grid">
+        <article class="cert">
+          <p><b data-ar="بناء الكفاءة التشغيلية عبر سلاسل التوريد" data-en="Building Operational Efficiency Through Supply Chains">بناء الكفاءة التشغيلية عبر سلاسل التوريد</b></p>
+          <p class="dim" data-ar="مسرعة المهارات (قوى)، قطاع تجارة الجملة والتجزئة · ديسمبر 2026 · 12 ساعة معتمدة" data-en="Skills Accelerator (Qiwa), Wholesale and Retail Trade Sector · December 2026 · 12 accredited hours">مسرعة المهارات (قوى)، قطاع تجارة الجملة والتجزئة · ديسمبر 2026 · 12 ساعة معتمدة</p>
+        </article>
+        <article class="cert">
+          <p><b data-ar="إدارة الوحدات المتعددة" data-en="Multi Unit Management">إدارة الوحدات المتعددة</b></p>
+          <p class="dim" data-ar="دانكن السعودية · فبراير 2022" data-en="Dunkin KSA · February 2022">دانكن السعودية · فبراير 2022</p>
+        </article>
+        <article class="cert">
+          <p><b data-ar="التوعية بمتطلبات النظام المتكامل للمعايير ISO 9001:2015 – ISO 45001:2018 – ISO 14001:2015" data-en="Awareness of the requirements of the integrated system of standards ISO 9001:2015 – ISO 45001:2018 – ISO 14001:2015">التوعية بمتطلبات النظام المتكامل للمعايير ISO 9001:2015 – ISO 45001:2018 – ISO 14001:2015</b></p>
+          <p class="dim" data-ar="منح العربية لخدمات الأعمال · يناير 2024" data-en="منح العربية لخدمات الأعمال · January 2024">منح العربية لخدمات الأعمال · يناير 2024</p>
+        </article>
+        <article class="cert">
+          <p><b data-ar="التدقيق الداخلي للنظام المتكامل للمعايير ISO 9001:2015 – ISO 45001:2018 – ISO 14001:2015" data-en="Internal audit of the integrated system of standards ISO 9001:2015 – ISO 45001:2018 – ISO 14001:2015">التدقيق الداخلي للنظام المتكامل للمعايير ISO 9001:2015 – ISO 45001:2018 – ISO 14001:2015</b></p>
+          <p class="dim" data-ar="منح العربية لخدمات الأعمال · يناير 2024" data-en="منح العربية لخدمات الأعمال · January 2024">منح العربية لخدمات الأعمال · يناير 2024</p>
+        </article>
+        </div>
+      </div>
   </section>
 
 
