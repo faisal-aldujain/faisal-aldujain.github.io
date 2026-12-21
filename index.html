@@ -183,8 +183,38 @@ html[dir="rtl"] .stat .big{text-align:right}
 .side-box h4::after{content:"";flex:1;height:1px;background:var(--line)}
 .side-box p{margin-top:8px}
 .side-box .dim{color:var(--muted);font-size:.93rem}
-.cert{margin-top:16px}
-.cert p{margin-top:2px}
+.cert{
+  position:relative;overflow:hidden;margin-top:14px;padding:16px 18px 15px 18px;
+  border:1px solid var(--line);border-radius:14px;
+  background:
+    radial-gradient(220px 120px at 100% 0%, color-mix(in srgb, var(--gold) 14%, transparent), transparent 70%),
+    linear-gradient(155deg, color-mix(in srgb, var(--card) 55%, var(--bg)), var(--bg) 68%);
+  box-shadow:0 6px 18px rgba(20,32,28,.06);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.cert::after{
+  content:"";position:absolute;top:13px;inset-inline-end:13px;width:9px;height:9px;
+  border:1.5px solid color-mix(in srgb, var(--gold) 65%, transparent);
+  transform:rotate(45deg);opacity:.55;pointer-events:none;
+}
+.cert:hover{
+  transform:translateY(-3px);border-color:color-mix(in srgb, var(--gold) 70%, var(--line));
+  box-shadow:0 12px 26px rgba(20,32,28,.12);
+}
+.cert:first-of-type{
+  border-color:color-mix(in srgb, var(--gold) 55%, var(--line));
+  box-shadow:0 10px 24px rgba(20,32,28,.10);
+}
+.cert-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;padding-inline-end:16px}
+.cert-date{
+  flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;line-height:1.4;
+  color:var(--ink);background:var(--gold-soft);
+  border:1px solid color-mix(in srgb, var(--gold) 45%, var(--line));
+  border-radius:999px;padding:4px 12px;
+}
+.cert p{margin-top:2px;overflow-wrap:anywhere}
+.cert .cert-title{font-size:1.02rem;line-height:1.65}
+.cert .dim{margin-top:5px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 13px;font-size:.9rem;font-weight:500;min-height:34px;display:inline-flex;align-items:center}
 
@@ -346,20 +376,32 @@ html[dir="ltr"] footer .fbrand{font-family:"Archivo",sans-serif;font-weight:800;
         <div class="side-box">
           <h4 data-ar="الشهادات" data-en="Certifications">الشهادات</h4>
           <article class="cert">
-            <p><b data-ar="بناء الكفاءة التشغيلية عبر سلاسل التوريد" data-en="Building Operational Efficiency Through Supply Chains">بناء الكفاءة التشغيلية عبر سلاسل التوريد</b></p>
-            <p class="dim" data-ar="مسرعة المهارات (قوى)، قطاع تجارة الجملة والتجزئة · ديسمبر 2026 · 12 ساعة معتمدة" data-en="Skills Accelerator (Qiwa), Wholesale and Retail Trade Sector · December 2026 · 12 accredited hours">مسرعة المهارات (قوى)، قطاع تجارة الجملة والتجزئة · ديسمبر 2026 · 12 ساعة معتمدة</p>
+            <div class="cert-head">
+              <span class="cert-date" data-ar="ديسمبر 2026" data-en="December 2026">ديسمبر 2026</span>
+            </div>
+            <p class="cert-title"><b data-ar="بناء الكفاءة التشغيلية عبر سلاسل التوريد" data-en="Building Operational Efficiency Through Supply Chains">بناء الكفاءة التشغيلية عبر سلاسل التوريد</b></p>
+            <p class="dim" data-ar="مسرعة المهارات (قوى)، قطاع تجارة الجملة والتجزئة · 12 ساعة معتمدة" data-en="Skills Accelerator (Qiwa), Wholesale and Retail Trade Sector · 12 accredited hours">مسرعة المهارات (قوى)، قطاع تجارة الجملة والتجزئة · 12 ساعة معتمدة</p>
           </article>
           <article class="cert">
-            <p><b data-ar="إدارة الوحدات المتعددة" data-en="Multi Unit Management">إدارة الوحدات المتعددة</b></p>
-            <p class="dim" data-ar="دانكن السعودية · فبراير 2022" data-en="Dunkin KSA · February 2022">دانكن السعودية · فبراير 2022</p>
+            <div class="cert-head">
+              <span class="cert-date" data-ar="يناير 2024" data-en="January 2024">يناير 2024</span>
+            </div>
+            <p class="cert-title"><b data-ar="التدقيق الداخلي للنظام المتكامل للمعايير ISO 9001:2015 – ISO 45001:2018 – ISO 14001:2015" data-en="Internal audit of the integrated system of standards ISO 9001:2015 – ISO 45001:2018 – ISO 14001:2015">التدقيق الداخلي للنظام المتكامل للمعايير ISO 9001:2015 – ISO 45001:2018 – ISO 14001:2015</b></p>
+            <p class="dim" data-ar="منح العربية لخدمات الأعمال" data-en="منح العربية لخدمات الأعمال">منح العربية لخدمات الأعمال</p>
           </article>
           <article class="cert">
-            <p><b data-ar="التوعية بمتطلبات النظام المتكامل للمعايير ISO 9001:2015 – ISO 45001:2018 – ISO 14001:2015" data-en="Awareness of the requirements of the integrated system of standards ISO 9001:2015 – ISO 45001:2018 – ISO 14001:2015">التوعية بمتطلبات النظام المتكامل للمعايير ISO 9001:2015 – ISO 45001:2018 – ISO 14001:2015</b></p>
-            <p class="dim" data-ar="منح العربية لخدمات الأعمال · يناير 2024" data-en="منح العربية لخدمات الأعمال · January 2024">منح العربية لخدمات الأعمال · يناير 2024</p>
+            <div class="cert-head">
+              <span class="cert-date" data-ar="يناير 2024" data-en="January 2024">يناير 2024</span>
+            </div>
+            <p class="cert-title"><b data-ar="التوعية بمتطلبات النظام المتكامل للمعايير ISO 9001:2015 – ISO 45001:2018 – ISO 14001:2015" data-en="Awareness of the requirements of the integrated system of standards ISO 9001:2015 – ISO 45001:2018 – ISO 14001:2015">التوعية بمتطلبات النظام المتكامل للمعايير ISO 9001:2015 – ISO 45001:2018 – ISO 14001:2015</b></p>
+            <p class="dim" data-ar="منح العربية لخدمات الأعمال" data-en="منح العربية لخدمات الأعمال">منح العربية لخدمات الأعمال</p>
           </article>
           <article class="cert">
-            <p><b data-ar="التدقيق الداخلي للنظام المتكامل للمعايير ISO 9001:2015 – ISO 45001:2018 – ISO 14001:2015" data-en="Internal audit of the integrated system of standards ISO 9001:2015 – ISO 45001:2018 – ISO 14001:2015">التدقيق الداخلي للنظام المتكامل للمعايير ISO 9001:2015 – ISO 45001:2018 – ISO 14001:2015</b></p>
-            <p class="dim" data-ar="منح العربية لخدمات الأعمال · يناير 2024" data-en="منح العربية لخدمات الأعمال · January 2024">منح العربية لخدمات الأعمال · يناير 2024</p>
+            <div class="cert-head">
+              <span class="cert-date" data-ar="فبراير 2022" data-en="February 2022">فبراير 2022</span>
+            </div>
+            <p class="cert-title"><b data-ar="إدارة الوحدات المتعددة" data-en="Multi Unit Management">إدارة الوحدات المتعددة</b></p>
+            <p class="dim" data-ar="دانكن السعودية" data-en="Dunkin KSA">دانكن السعودية</p>
           </article>
         </div>
         <div class="side-box">
